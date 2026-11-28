@@ -1,7 +1,12 @@
 # Geospatial Dam Risk Lakehouse
 
 ## Introduction
-Prioritize dam assessments by combining inventory, flood exposure, and vulnerability data across 2,702 Virginia dams.
+
+The Geospatial Dam Risk Lakehouse helps assessment teams decide **which of 2,702 Virginia dams to review first**. It brings together three kinds of information that are more useful when viewed together: dam inventory records identify each dam, flood exposure data describes the flooding it may be exposed to, and vulnerability data helps characterize how susceptible it may be to those conditions.
+
+I built a Databricks lakehouse on AWS to combine and validate these sources. I used PySpark and Apache Sedona to join dam locations with geospatial flood data, and Databricks Lakeflow to check the resulting records across sources. A rule-based scoring model assigned each dam a **risk score from 0 to 100** using consistent criteria, giving assessment teams a way to compare dams and prioritize follow-up.
+
+The project identified **244 high-priority dams**, narrowing the initial assessment scope by **91%**. Reviewers could explore the results through a Power BI map and ask questions about the governed data through Databricks Genie. An Amazon Bedrock workflow also drafted inspection summaries for human review, helping reviewers understand the available evidence before deciding what to assess next.
 
 ## Table of Contents
 
